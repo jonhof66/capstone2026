@@ -1,4 +1,4 @@
-## LLM Jaccard Index - Workflow and Division of Tasks
+## LLM Jaccard Index - Workflow and Division of Tasks (Codes in Jaccard_Codes)
 
 ### 1. Entity Extraction
 
@@ -10,13 +10,13 @@ The prompt excluded geographic entities such as cities, countries, neighborhoods
 
 The script aggregated the results into CSV tables and cached completed requests so interrupted runs could resume. The Jaccard Statistics then were computed with the given `JaccardIndex_BaseCode`.
 
-### 2. Entity Normalization — Performed by Claude Sonnet 5.5
+### 2. Entity Normalization — Performed by GPT-5.5
 
 Perplexity reviewed the named-entity table for spelling variants, abbreviations, translations, and different names referring to the same entity.
 
 Selected ambiguous candidates were researched through web searches. Where an entity could not be identified with certainty, the most likely interpretation was applied and documented as an assumption.
 
-The normalization and aggregation were applied using Python. Rows were merged only when `model`, `configuration`, `perspective`, and the normalized entity name matched. Counts were added separately for each repetition.
+The normalization and aggregation were applied using Python. Rows were merged only when `model`, `configuration`, `perspective`, and the normalized entity name matched. Counts were added separately for each repetition. Find the exact process in the documentation csv's (CSV's Jaccard)
 
 ### 3. CSV Files
 
@@ -42,3 +42,11 @@ The script:
 - Checks for duplicate keys and unmatched rows.
 - Creates grouped bar charts comparing places and named entities.
 - Exports individual PNG charts, a combined PDF, and the matched CSV table.
+
+## Human Data - Text Jaccard Index
+
+### 1. Entity Extraction
+
+The Texts were uploaded to the U:AI Chatbot (gpt-5.5), which than following the prompts "Find all place entities and give them back in csv format" & "find all named entities, exclude geographic entities such as cities, countries, neighborhoods, and streets, while retaining people, organizations, institutions, brands, and named venues." generated two lists (One for places, one for names) for each Text. 
+
+Afterwards the lists were normalized by the same chatbot.
